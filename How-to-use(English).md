@@ -1,54 +1,47 @@
-This wiki has been translated by Google Translate.
 This wiki explains how to use the library.
+Translate With Google Translate
+
 <b>This library works with Java version 21 and above.</b>
 
 1. Add Dependencies <br>
-Add these dependencies: <br>
+Add these dependencies to your dependencies. For the latest version, check [Github Release](https://github.com/udo-nabe/Command-Analyzer/releases/). <br>
 For Maven:
 ```xml
 <dependency>
 <groupId>io.github.udo-nabe</groupId>
 <artifactId>command-analyzer</artifactId>
-<version>(Version 1.0.2 or higher recommended)</version>
+<version>1.0.2</version> <!-- Latest version recommended -->
 </dependency>
 ```
-
 For Gradle:
-
 ```groovy
-implementation 'io.github.udo-nabe:command-analyzer:(Version 1.0.2 or higher recommended)'
+implementation 'io.github.udo-nabe:command-analyzer:1.0.2' // Latest version recommended
 ```
-
 For raw Java: <br>
-https://github.com/udo-nabe/Command-Analyzer/releases/tag (Version 1.0.2 or higher recommended)-release <br>
-Go to https://github.com/udo-nabe/Command-Analyzer/releases/tag (Version 1.0.2 or higher recommended)-release <br>
-Download the link for `command-analyzer-X.X.X.jar` under "Assets". <br>
+Visit the [Release List](https://github.com/udo-nabe/Command-Analyzer/releases/)
+, click on the desired version, and download the link for `command-analyzer-X.X.X.jar` under Assets. <br>
 Place the downloaded jar in a suitable folder and add it to your classpath or module path. <br>
 We recommend using the module path, as module functions will not be available if the class path is used.
-
 2. Importing the module <br>
-
 If your project has `module-info.java`: <br>
 Add the following to `module-info.java`:
-
 ```java
 requires io.github.udonabe.command.analyzer;
 ```
-
+<br>
 If not, no special action is required.
 3. Using the library functions <br>
 First, you need to import the class.
 
 ```java
 import io.github.udonabe.commandanalyzer.ParseResult;
-import io.github.udonabe.commandalalyzer.OptionParseException;
-import io.github.udonabe.commandalalyzer.command.CommandOptions;
-import io.github.udonabe.commandalalyzer.option.LongOption;
-import io.github.udonabe.commandalalyzer.option.Option;
-import io.github.udonabe.commandalalyzer.option.OptionGroup;
-import io.github.udonabe.commandalalyzer.option.ShortOption;
+import io.github.udonabe.commandanalyzer.OptionParseException;
+import io.github.udonabe.commandanalyzer.command.CommandOptions;
+import io.github.udonabe.commandanalyzer.option.LongOption;
+import io.github.udonabe.commandanalyzer.option.Option;
+import io.github.udonabe.commandanalyzer.option.OptionGroup;
+import io.github.udonabe.commandanalyzer.option.ShortOption;
 ```
-
 Select and import the classes you need from the list below. <br>
 
 Next, create an instance of `CommandOptions`. <br>
@@ -59,23 +52,23 @@ CommandOptions options = new CommandOptions.Builder()
 .build();
 ```
 The generation process is as follows. <br>
-The `option()` method, as its name suggests, adds an option. <br>
-The first argument specifies the management name, and the second argument specifies whether the option is required. If this is `true`, an error occurs if the option is not found.
-The third argument specifies the actual option you want to add. Constructors will be discussed later.
+- The `option()` method, as its name suggests, adds an option. <br>
+The first argument is the management name, and the second argument is whether the option is required. If this is `true`, an error occurs if the option is not found.
+The third argument specifies the option you want to add. Constructors are described later.
 
-The `equal()` method adds options with the exact same function, such as `-e` and `--example`. <br>
+- The `equal()` method adds options with the exact same function, such as `-e` and `--example`. <br>
 The first and second arguments are the same as option(), and the third argument is a variable-length argument. You can add multiple options with the same function by specifying multiple options in this argument. <br>
 One thing to note is that this method will throw an error if the `argType` of the options you are adding is different.
 
-The `which()` method is used to select from multiple options. <br>
-The first and second arguments are the same as option(), and the third argument is a variable-length argument, just like equal(). By specifying multiple options here, the selected options will be returned when parsed. <br>
+- The `which()` method is used to select from multiple options. <br>
+The first and second arguments are the same as option(), and the third argument is a variable-length argument like equal(). By specifying multiple options here, the selected options will be returned when parsed. <br>
 This method also has a caveat: it will throw an error if the `displayName` of an option is duplicated.
 
-The `subCommand()` method, as the name suggests, adds a subcommand. <br>
+- The `subCommand()` method, as the name suggests, adds a subcommand. <br>
 The first argument is the administrator name. The second argument is a variable-length argument, and you enter the name of the subcommand to select. <br>
 This method also has a caveat: it will throw an error if the subcommand name is duplicated.
 
-The `argument()` method adds an option that only accepts an argument. <br>
+- The `argument()` method adds an option that only accepts an argument. <br>
 This may be a little confusing, but it accepts `XXX`, not `--example XXX`. <br>
 The first argument is the administrator name. The second argument is the type of argument accepted. <br>
 
@@ -83,14 +76,14 @@ That was a long explanation, but that concludes our explanation of CommandOption
 
 `CommandOptions#parse()` parses the string received as an argument and returns a map of option management names and their arguments. <br>
 It is returned as a `Map<String, ParseResult>`, and arguments are obtained by reading the ParseResult value. <br>
-Here is the JavaDoc for ParseResult.
+The JavaDoc for ParseResult is provided here.
 > rInt An integer received as an option argument. <br>
 > rBoolean A boolean value received as an option argument. <br>
 > rDouble A double-precision floating-point number received as an option argument. <br>
 > rString A string received as an option argument. <br>
 > rWhich The result of selecting an option. The name of the selected option is assigned. <br>
 
-Next, we'll explain the constructors of Optin-related classes.
+Next, we'll explain the constructors of Option-related classes.
 `LongOption` and `ShortOption` use the same constructor, with the display name as the first argument and the type of argument received as the second. <br>
 `ArgumentOption` and `SubCommandOption` are automatically generated by `CommandOptions`, so there is no need to use them.
 
@@ -103,5 +96,6 @@ CommandOptions options = new CommandOptions.Builder()
 .build(); 
 String[] target = {"encode", "777", "THIS IS A CIPHER."}; 
 var result = options.parse(target); 
-System.out.println(result); 
-````
+System.out.println(result.get("mode").rSubCommand()); 
+System.out.println(result.get("multiple").rInt()); 
+```
